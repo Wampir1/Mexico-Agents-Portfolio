@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title>News – корпоративные новости</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/portfolio-assets/styles.css"><link rel="stylesheet" href="/blog/news/news.css">
+  <script src="/blog/news/news.js" defer></script>
+</head>
+<body><div class="site-shell news-shell">
+<header class="site-header"><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true">a<span>i</span></span><span>AI-проекты</span></a><a class="home-link" href="/">Все проекты ↗</a></header>
+<main class="news-main"><div class="news-intro"><p class="eyebrow">06 / Корпоративные новости</p><h1>News</h1><p>Ваше ТЗ. Два варианта новости. Пять заголовков.</p></div>
+<div id="error" class="error-panel" role="alert" hidden></div><p id="notice" class="notice" role="status" hidden></p>
+<div class="workspace-toolbar"><span>Ваш рабочий кабинет</span><button id="logout" class="text-button">Выйти</button></div>
+<section class="panel"><div class="panel-heading"><p class="section-number">01 / Задание</p><h2>О чем пишем?</h2><p>Укажите событие, факты, даты, условия и нужное действие читателя.</p></div>
+<form id="generate-form"><div class="field"><label for="source">Техническое задание</label><textarea id="source" name="source" rows="10" maxlength="60000" placeholder="Например: сообщить об обновлении приложения. Что изменилось, кому доступно, с какой даты и как начать пользоваться…" required></textarea></div>
+<div class="source-bottom"><span id="source-count" class="hint">До 60 000 символов</span><button id="generate-button" class="primary-button">Создать новости</button></div></form>
+<p class="hint">Два текста одной новости и пять общих заголовков. Желательный объем – до 1200 символов, максимум – 1500 вместе с выбранным заголовком.</p>
+<div id="progress" class="job-progress" role="status" aria-live="polite" hidden><span class="progress-dot" aria-hidden="true"></span><span id="phase"></span></div>
+</section>
+<section id="result" class="result-section" hidden>
+  <div class="result-intro"><p class="section-number">02 / Готовые варианты</p><h2>Выберите подачу и заголовок</h2><p class="hint">Для каждого текста можно выбрать любой из пяти заголовков или скопировать текст без него.</p></div>
+  <section class="panel headlines-panel"><h2>Заголовки на выбор</h2><ol id="headlines" class="headlines"></ol></section>
+  <div class="variants-grid">
+    <section class="panel variant-card" aria-labelledby="variant-label-0">
+      <div class="variant-header"><h2 id="variant-label-0">Вариант 1</h2><button id="copy-variant-0" class="copy-button" type="button">Копировать вариант 1</button></div>
+      <div class="field headline-field"><label for="headline-select-0">Заголовок для варианта 1</label><select id="headline-select-0"><option value="-1">Без заголовка</option></select></div>
+      <p id="char-count-0" class="char-count" aria-live="polite"></p>
+      <div class="news-output"><p id="variant-title-0" class="selected-title" hidden></p><div id="variant-0" class="variant-body" role="textbox" aria-readonly="true" aria-label="Текст новости, вариант 1" tabindex="0"></div></div>
+      <button id="select-variant-0" class="copy-button select-variant" type="button" hidden>Выбрать вариант 1 для редактирования</button>
+    </section>
+    <section class="panel variant-card" aria-labelledby="variant-label-1">
+      <div class="variant-header"><h2 id="variant-label-1">Вариант 2</h2><button id="copy-variant-1" class="copy-button" type="button">Копировать вариант 2</button></div>
+      <div class="field headline-field"><label for="headline-select-1">Заголовок для варианта 2</label><select id="headline-select-1"><option value="-1">Без заголовка</option></select></div>
+      <p id="char-count-1" class="char-count" aria-live="polite"></p>
+      <div class="news-output"><p id="variant-title-1" class="selected-title" hidden></p><div id="variant-1" class="variant-body" role="textbox" aria-readonly="true" aria-label="Текст новости, вариант 2" tabindex="0"></div></div>
+      <button id="select-variant-1" class="copy-button select-variant" type="button" hidden>Выбрать вариант 2 для редактирования</button>
+    </section>
+  </div>
+  <section id="editor-section" class="panel editor-panel" aria-labelledby="editor-heading" hidden>
+    <div class="panel-heading"><p class="section-number">03 / Ваш окончательный вариант</p><h2 id="editor-heading">Доработайте новость</h2><p id="editor-hint">Выберите один из двух вариантов выше. Здесь можно изменить заголовок и текст перед созданием документа.</p></div>
+    <div class="field"><label for="editor-title">Заголовок (можно оставить пустым)</label><input id="editor-title" type="text" autocomplete="off" disabled></div>
+    <div class="editor-field"><span id="editor-body-label" class="editor-label">Текст новости</span>
+      <div id="editor-toolbar" class="editor-toolbar" role="toolbar" aria-label="Оформление текста новости">
+        <button id="editor-bold" class="copy-button" type="button" aria-label="Жирный шрифт" aria-pressed="false" disabled><strong>Жирный</strong></button>
+        <button id="editor-italic" class="copy-button" type="button" aria-label="Курсив" aria-pressed="false" disabled><em>Курсив</em></button>
+      </div>
+      <div id="editor-body" class="news-output editor-body" contenteditable="false" role="textbox" aria-labelledby="editor-body-label" aria-describedby="editor-count" aria-multiline="true" aria-disabled="true" tabindex="0" spellcheck="true"></div>
+    </div>
+    <p id="editor-count" class="char-count" role="status" aria-live="polite"></p>
+    <div class="export-actions"><button id="create-document" class="primary-button" type="button" disabled>Создать документ в Google Docs</button></div>
+    <div id="export-result" class="export-result" aria-live="polite" hidden><p id="export-status" role="status"></p><a id="export-link" class="document-link" target="_blank" rel="noopener noreferrer" hidden>Открыть документ в Google Docs ↗</a><button id="export-retry" class="copy-button" type="button" hidden>Повторить отправку</button></div>
+  </section>
+</section>
+<details class="account-settings panel"><summary id="account-summary">Логин и пароль</summary><form id="account-form" class="account-form">
+            <p id="shared-password-info" hidden>Общий пароль меняется в <a href="/mexico_agents/#site-access">кабинете Mexico Agents</a>.</p>
+  <div class="field"><label for="account-login">Логин</label><input id="account-login" name="username" autocomplete="username" maxlength="100" required></div>
+  <div class="field"><label for="account-current">Текущий пароль</label><input id="account-current" type="password" autocomplete="current-password" maxlength="1024" required></div>
+  <div class="field"><label for="account-password">Новый пароль (от 12 символов)</label><input id="account-password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required></div>
+  <div class="field"><label for="account-confirm">Повторите новый пароль</label><input id="account-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required></div>
+  <button id="account-submit" class="primary-button">Сохранить логин и пароль</button>
+</form></details>
+</main><footer class="site-footer"><span>News · DemoDesk</span><span>От фактов к готовой публикации.</span></footer></div></body></html>

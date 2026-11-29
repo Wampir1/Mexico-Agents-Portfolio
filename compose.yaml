@@ -1,0 +1,65 @@
+name: mexico_agents_demo
+
+x-app: &app
+  image: mexico-agents-portfolio:local
+  environment:
+    DATABASE_HOST: db
+    DATABASE_PASSWORD_FILE: /run/secrets/database_password
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgres:16.14-bookworm
+    environment:
+      POSTGRES_DB: mexico_agents
+      POSTGRES_USER: mexico_agents
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    volumes: [demo_db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U mexico_agents -d mexico_agents]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    <<: *app
+    build: .
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PASSWORD_FILE: /run/secrets/database_password
+      APP_PASSWORD_HASH_FILE: /run/secrets/app_password_hash
+      APP_LOGIN: editor
+      PUBLIC_BASE_URL: http://127.0.0.1:8035/mexico_agents
+      COOKIE_SECURE: "false"
+    secrets: [database_password, app_password_hash]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8035:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/mexico_agents/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  demo-worker:
+    <<: *app
+    profiles: [demo]
+    command: [python, -m, demo.mexico_worker]
+    secrets: [database_password]
+    depends_on:
+      api:
+        condition: service_healthy
+
+secrets:
+  database_password:
+    file: ./.local/secrets/database_password
+  app_password_hash:
+    file: ./.local/secrets/app_password_hash
+
+volumes:
+  demo_db:

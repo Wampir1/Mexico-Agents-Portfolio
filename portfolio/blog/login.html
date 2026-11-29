@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Вход в закрытый раздел создания статей для блога.">
+  <title>Вход — Статьи для блога</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/portfolio-assets/styles.css">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script src="/blog/login.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="site-shell blog-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="AI-проекты — главная"><span class="brand-mark" aria-hidden="true">a<span>i</span></span><span>AI-проекты</span></a>
+      <a class="home-link" href="/">← Все проекты</a>
+    </header>
+    <main id="main" class="blog-main">
+      <div class="blog-intro">
+        <p class="eyebrow"><span aria-hidden="true"></span> Проект 03 / Публикации</p>
+        <h1>Статьи для блога</h1>
+      </div>
+      <p id="initial-status" class="initial-status" role="status" aria-live="polite">Проверяем вход…</p>
+      <section id="login-panel" class="login-panel panel" aria-labelledby="login-heading" hidden>
+        <div class="panel-heading"><span class="section-number" aria-hidden="true">→</span><div><h2 id="login-heading">Вход в кабинет</h2><p>Используйте ваш логин и пароль.</p></div></div>
+        <form id="login-form" class="login-form">
+          <div class="field"><label for="login">Логин</label><input id="login" name="username" autocomplete="username" required value="editor" maxlength="100"></div>
+          <div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="300"></div>
+          <button id="login-button" class="primary-button" type="submit">Войти</button>
+        </form>
+      </section>
+      <div id="error-panel" class="error-panel" role="alert" hidden><p id="error-message"></p><button id="refresh-button" class="text-button" type="button" hidden>Проверить вход ещё раз</button></div>
+      <noscript><p class="error-panel">Для входа в кабинет включите JavaScript в браузере.</p></noscript>
+    </main>
+    <footer class="site-footer"><span>AI-проекты</span><span>Идеи становятся рабочими инструментами.</span></footer>
+  </div>
+</body>
+</html>

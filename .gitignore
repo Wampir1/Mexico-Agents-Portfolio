@@ -1,0 +1,13 @@
+
+/.local/
+/secrets/
+/guest/
+.env
+.env.*
+!.env.example
+*.clixml
+/frontend/node_modules/
+/frontend/dist/
+__pycache__/
+*.pyc
+/test-results/

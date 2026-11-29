@@ -1,0 +1,126 @@
+{
+  "lookback_hours": 8,
+  "max_results": 3,
+  "feeds": [
+    {
+      "id": "20",
+      "publisher": "Expansión",
+      "section": "Экономика",
+      "url": "https://expansion.mx/rss/economia",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "84",
+      "publisher": "24 Horas",
+      "section": "Бизнес",
+      "url": "https://www.24-horas.mx/category/negocios/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "86",
+      "publisher": "La Razón de México",
+      "section": "Бизнес",
+      "url": "https://www.razon.com.mx/arc/outboundfeeds/rss/category/negocios/?outputType=xml",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "56",
+      "publisher": "El Universal",
+      "section": "Экономика и финансы (Cartera)",
+      "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/category/cartera/?outputType=xml",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "90",
+      "publisher": "Publimetro México",
+      "section": "Экономика",
+      "url": "https://www.publimetro.com.mx/arc/outboundfeeds/rss/category/noticias/economia/?outputType=xml",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "31",
+      "publisher": "Alto Nivel",
+      "section": "Экономика",
+      "url": "https://www.altonivel.com.mx/economia/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "75",
+      "publisher": "La Jornada",
+      "section": "Экономика",
+      "url": "https://www.jornada.com.mx/rss/economia.xml?v=1",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "12",
+      "publisher": "El Financiero",
+      "section": "Экономика",
+      "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/category/economia/?outputType=xml",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "26",
+      "publisher": "EL CEO",
+      "section": "Экономика",
+      "url": "https://elceo.com/economia/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "24",
+      "publisher": "EL CEO",
+      "section": "Рынки",
+      "url": "https://elceo.com/mercados/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "35",
+      "publisher": "Revista Fortuna",
+      "section": "Финансы",
+      "url": "https://revistafortuna.com.mx/category/finanzas/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "36",
+      "publisher": "Revista Fortuna",
+      "section": "Экономика",
+      "url": "https://revistafortuna.com.mx/category/economia/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "93",
+      "publisher": "López-Dóriga Digital",
+      "section": "Экономика и финансы",
+      "url": "https://lopezdoriga.com/economia-y-finanzas/feed/",
+      "language": "ES",
+      "enabled": true
+    },
+    {
+      "id": "119",
+      "publisher": "Mexico News Daily",
+      "section": "Бизнес и экономика",
+      "url": "https://mexiconewsdaily.com/category/business/feed/",
+      "language": "EN",
+      "enabled": true
+    },
+    {
+      "id": "95",
+      "publisher": "Capital México",
+      "section": "Экономика",
+      "url": "https://www.capitalmexico.com.mx/category/economia/feed/",
+      "language": "ES",
+      "enabled": true
+    }
+  ]
+}

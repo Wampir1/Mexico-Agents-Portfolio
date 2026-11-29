@@ -1,0 +1,9 @@
+{
+  "name": "mexico-agents-cabinet",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "tsc --noEmit && vite build"},
+  "dependencies": {"react": "19.3.0", "react-dom": "19.3.0", "dompurify": "3.4.17", "lucide-react": "1.57.0"},
+  "devDependencies": {"@types/react": "19.3.0", "@types/react-dom": "19.3.0", "typescript": "7.0.2", "vite": "8.3.4"}
+}

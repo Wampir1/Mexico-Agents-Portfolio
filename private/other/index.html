@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title>Прочее – тексты по вашему заданию</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/portfolio-assets/styles.css"><link rel="stylesheet" href="/blog/other/other.css">
+  <script src="/blog/other/other.js" defer></script>
+</head>
+<body><div class="site-shell other-shell">
+<header class="site-header"><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true">a<span>i</span></span><span>AI-проекты</span></a><a class="home-link" href="/">Все проекты ↗</a></header>
+<main class="other-main">
+  <div class="other-intro"><h1>Прочее</h1></div>
+  <div id="error" class="error-panel" role="alert" hidden></div><p id="notice" class="notice" role="status" hidden></p>
+  <div class="workspace-toolbar"><span>Ваш рабочий кабинет</span><div class="workspace-actions"><button id="refresh" class="text-button" type="button">Обновить состояние</button><button id="reset" class="text-button" type="button">Очистить</button><button id="logout" class="text-button" type="button">Выйти</button></div></div>
+  <section class="panel" aria-labelledby="brief-heading">
+    <div class="panel-heading"><h2 id="brief-heading">Что нужно написать?</h2><p>Опишите задачу, аудиторию, нужный формат и объем. Добавьте исходные факты, которые важно сохранить.</p></div>
+    <form id="generate-form"><div class="field"><label for="source">Техническое задание</label><textarea id="source" name="source" rows="10" maxlength="60000" placeholder="Например: подготовить короткое письмо клиентам. Укажите тему, основные факты, тон и желаемый результат…" required></textarea></div><div class="source-bottom"><span id="source-count" class="hint">До 60 000 символов</span><button id="generate-button" class="primary-button">Создать текст</button></div></form>
+    <div id="progress" class="job-progress" role="status" aria-live="polite" hidden><span class="progress-dot" aria-hidden="true"></span><span id="phase"></span></div>
+  </section>
+  <section id="result" class="panel result-panel" aria-labelledby="result-heading" hidden><div class="result-header"><h2 id="result-heading">Ваш текст</h2><button id="copy-text" class="copy-button" type="button">Копировать</button></div><div id="article" class="other-output" role="textbox" aria-label="Готовый текст" aria-readonly="true" tabindex="0"></div></section>
+</main></div></body>
+</html>

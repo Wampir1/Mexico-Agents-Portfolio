@@ -1,0 +1,35 @@
+x-live-worker: &live-worker
+  image: mexico-agents-portfolio:local
+  environment:
+    DATABASE_HOST: db
+    DATABASE_PASSWORD_FILE: /run/secrets/database_password
+    OPENAI_API_KEY_FILE: /run/secrets/openai_api_key
+  secrets: [database_password, openai_api_key]
+  depends_on:
+    api:
+      condition: service_healthy
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  worker:
+    <<: *live-worker
+    command: [python, -m, backend.worker]
+  blog-worker:
+    <<: *live-worker
+    command: [python, -m, backend.blog_worker]
+  ya-worker:
+    <<: *live-worker
+    command: [python, -m, backend.ya_worker]
+  news-worker:
+    <<: *live-worker
+    command: [python, -m, backend.news_worker]
+  other-worker:
+    <<: *live-worker
+    command: [python, -m, backend.other_worker]
+
+secrets:
+  openai_api_key:
+    file: ./.local/secrets/openai_api_key
